@@ -1,0 +1,42 @@
+# Python virtualenv and environment folders
+Lib/
+Scripts/
+pyvenv.cfg
+.venv/
+venv/
+env/
+ENV/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Editor directories
+.vscode/
+.idea/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Database
+*.sqlite3
+
+# Environment files
+.env
+.env.*
+
+# Ignore wheel / egg
+*.egg
+
