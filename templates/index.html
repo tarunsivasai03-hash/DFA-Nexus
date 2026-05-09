@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DFA Nexus</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.24.0/cytoscape.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <img src="{{ url_for('static', filename='images/flat.jpg') }}" alt="DFA Nexus Logo" class="logo">
+      <div>
+        <h1>DFA Nexus</h1>
+        <p class="subtitle">Deterministic Finite Automaton Visualizer & Simulator</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="dashboard">
+    <section class="card">
+      <h2>1. Define Automaton</h2>
+      <textarea id="automataInput" placeholder='{
+  "states": ["q0", "q1"],
+  "input_symbols": ["0", "1"],
+  "initial_state": "q0",
+  "final_states": ["q1"],
+  "transitions": {
+    "q0": {"0": "q0", "1": "q1"},
+    "q1": {"0": "q0", "1": "q1"}
+  }
+}'></textarea>
+      <div class="action-row">
+        <button id="generateButton">Generate Graph</button>
+        <button id="loadExampleButton" class="ghost" type="button">Load example</button>
+      </div>
+      <div id="error" class="error" aria-live="polite"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>2. Visualization</h2>
+        <span class="small">Drag, pan, zoom, and inspect the automaton</span>
+      </div>
+      <div id="cy"></div>
+      <div class="legend" aria-hidden="true">
+        <div class="item"><span class="swatch normal"></span><span class="small">Normal state</span></div>
+        <div class="item"><span class="swatch accept"></span><span class="small">Accepting state</span></div>
+      </div>
+
+      <div class="section-head spacer-top">
+        <h2>3. String Simulation</h2>
+        <span class="small">Type a string and press Enter to simulate</span>
+      </div>
+      <div class="input-group">
+        <input type="text" id="stringInput" placeholder="e.g., 00110">
+        <button id="simulateButton" disabled>Simulate</button>
+      </div>
+      
+      <div class="simulation-box">
+        <div id="simulationSteps" aria-live="polite">Awaiting graph generation...</div>
+      </div>
+    </section>
+  </div>
+  <script src="{{ url_for('static', filename='js/visualization.js') }}"></script>
+</body>
+</html>
