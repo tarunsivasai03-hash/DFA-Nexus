@@ -1,10 +1,16 @@
 # DFA Nexus
 
-Simple Flask application — project scaffold.
+A web app to draw and test deterministic finite automata.
 
-Getting started
+- Define a DFA as JSON (states, alphabet, transitions, start and accepting states)
+- See it as an interactive graph you can drag and zoom
+- Run a string through it and follow each step to accept or reject
 
-1. Create and activate a virtualenv
+## Built with
+
+Python, Flask and [automata-lib](https://pypi.org/project/automata-lib/), with a JavaScript front end.
+
+## Run it
 
 ```powershell
 python -m venv .venv
@@ -13,4 +19,4 @@ pip install -r requirements.txt
 python app.py
 ```
 
-Repository: https://github.com/tarunsivasai03-hash/DFA-Nexus
+Then open http://127.0.0.1:5000. Choose **Load example** to try it.
